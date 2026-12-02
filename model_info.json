@@ -1,0 +1,126 @@
+{
+  "project_title": "Multi-Asset Investment Analyzer",
+  "generated_at": "2026-12-02T14:52:13.902498",
+  "seed": 42,
+  "dataset_rows_cols": [
+    1000,
+    6
+  ],
+  "features": [
+    "age",
+    "horizon",
+    "wealth_ratio",
+    "risk_tolerance",
+    "alt_interest"
+  ],
+  "target_classes": [
+    "Plan A",
+    "Plan B",
+    "Plan C",
+    "Plan D"
+  ],
+  "target_note": "target_plan = rule(features) + Normal(0,1.5) noise; synthetic, not real advisory outcomes",
+  "selection_rule": "highest 5-fold CV mean on train set; test set used once for final report",
+  "best_model": "Logistic Regression",
+  "best_test_accuracy_pct": 77.0,
+  "noise_free_rule_ceiling_pct": 80.0,
+  "model_comparison": [
+    {
+      "model": "Baseline (Most Frequent)",
+      "cv_mean_accuracy_pct": 42.62,
+      "cv_std_pct": 0.25,
+      "test_accuracy_pct": 43.0
+    },
+    {
+      "model": "Random Forest",
+      "cv_mean_accuracy_pct": 76.25,
+      "cv_std_pct": 3.28,
+      "test_accuracy_pct": 74.0
+    },
+    {
+      "model": "Logistic Regression",
+      "cv_mean_accuracy_pct": 77.38,
+      "cv_std_pct": 2.89,
+      "test_accuracy_pct": 77.0
+    }
+  ],
+  "confusion_matrix": [
+    [
+      10,
+      7,
+      0,
+      0
+    ],
+    [
+      4,
+      43,
+      5,
+      3
+    ],
+    [
+      0,
+      18,
+      65,
+      3
+    ],
+    [
+      0,
+      0,
+      6,
+      36
+    ]
+  ],
+  "per_class_report": {
+    "Plan A": {
+      "precision": 0.7142857142857143,
+      "recall": 0.5882352941176471,
+      "f1-score": 0.6451612903225806,
+      "support": 17.0
+    },
+    "Plan B": {
+      "precision": 0.6323529411764706,
+      "recall": 0.7818181818181819,
+      "f1-score": 0.6991869918699187,
+      "support": 55.0
+    },
+    "Plan C": {
+      "precision": 0.8552631578947368,
+      "recall": 0.7558139534883721,
+      "f1-score": 0.8024691358024691,
+      "support": 86.0
+    },
+    "Plan D": {
+      "precision": 0.8571428571428571,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.8571428571428571,
+      "support": 42.0
+    },
+    "accuracy": 0.77,
+    "macro avg": {
+      "precision": 0.7647611676249447,
+      "recall": 0.7457525716417646,
+      "f1-score": 0.7509900687844564,
+      "support": 200.0
+    },
+    "weighted avg": {
+      "precision": 0.7823745024325519,
+      "recall": 0.77,
+      "f1-score": 0.7721768608367087,
+      "support": 200.0
+    }
+  },
+  "fairness_by_age_group": {
+    "22-35": {
+      "n": 57,
+      "accuracy_pct": 86.0
+    },
+    "36-50": {
+      "n": 78,
+      "accuracy_pct": 78.2
+    },
+    "51-67": {
+      "n": 65,
+      "accuracy_pct": 67.7
+    }
+  }
+}
